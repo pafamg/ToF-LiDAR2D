@@ -47,11 +47,11 @@ void tof_setup() {
 }
 
 int16_t mediaMisura(Adafruit_VL53L0X &sensor) {
-  const int N = 10;
+  const int numeroMisure = 10;
   int32_t somma = 0;
   int count = 0;
   
-  for (int i = 0; i < N; i++) {
+  for (int i = 0; i < numeroMisure; i++) {
     VL53L0X_RangingMeasurementData_t misura;
     sensor.rangingTest(&misura, false);
     

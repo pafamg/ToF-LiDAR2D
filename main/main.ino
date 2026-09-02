@@ -12,9 +12,10 @@ std::mutex puntiMutex;
 
 int16_t previousDis1 = 0;
 int16_t previousDis2 = 0;
-const int8_t SOGLIA_VARIAZIONE = 150; // 15 cm aggiustabili
+const int8_t SOGLIA_VARIAZIONE = 150; // 15 cm
 const float passo_fisso = 1.0;
 float passo_variabile = 0.5;
+int baseDelayTime = 100;
 
 void setup() {
   Serial.begin(115200);
@@ -24,10 +25,11 @@ void setup() {
   web_setup(); 
   screen_setup();
 }
+
 void loop() {
 
   if (!isScanning) {
-    delay(100);
+    delay(baseDelayTime);
     return;
   }
 
